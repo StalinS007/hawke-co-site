@@ -198,8 +198,12 @@
   /* ---------------------------------------------- personalised CTA label */
   const setCtaLabels = () => {
     const r = regionById(state.region);
-    const label = r && r.id !== 'unsure' ? (r.cta || `Book for ${r.phrase}`) : 'See how we can help';
-    $$('[data-cta-label]').forEach(el => { el.textContent = label; });
+    const label = r && r.id !== 'unsure' ? (r.cta || `Book for ${r.phrase}`) : null;
+    // each button keeps its own default wording until an area is picked
+    $$('[data-cta-label]').forEach(el => {
+      if (!el.dataset.ctaDefault) el.dataset.ctaDefault = el.textContent;
+      el.textContent = label || el.dataset.ctaDefault;
+    });
   };
 
   /* ------------------------------------------------------------ body map */
