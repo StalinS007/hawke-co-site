@@ -198,7 +198,7 @@
   /* ---------------------------------------------- personalised CTA label */
   const setCtaLabels = () => {
     const r = regionById(state.region);
-    const label = r && r.id !== 'unsure' ? (r.cta || `Book for ${r.phrase}`) : 'Book an appointment';
+    const label = r && r.id !== 'unsure' ? (r.cta || `Book for ${r.phrase}`) : 'See how we can help';
     $$('[data-cta-label]').forEach(el => { el.textContent = label; });
   };
 
